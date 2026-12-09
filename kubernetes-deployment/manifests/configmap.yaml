@@ -1,0 +1,12 @@
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: website-html
+data:
+  index.html: |
+    <!DOCTYPE html>
+    <html><head><title>Kubernetes on AWS</title>
+    <style>body{font-family:Arial;background:#0f172a;color:#e2e8f0;display:flex;align-items:center;justify-content:center;height:100vh;margin:0}
+    .c{text-align:center;padding:2rem 3rem;background:#1e293b;border-radius:12px}h1{color:#38bdf8}</style></head>
+    <body><div class="c"><h1>Hello from Kubernetes on AWS</h1>
+    <p>Deployment + Service on k3s (EC2)</p><p>Version: <b>v1</b></p></div></body></html>
