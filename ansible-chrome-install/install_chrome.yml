@@ -1,0 +1,30 @@
+---
+- name: Install Google Chrome on all servers
+  hosts: chrome_servers
+  become: yes
+  tasks:
+    - name: Update apt cache
+      apt:
+        update_cache: yes
+
+    - name: Install Chrome dependencies
+      apt:
+        name:
+          - libasound2t64
+          - wget
+          - ca-certificates
+        state: present
+
+    - name: Install Google Chrome
+      apt:
+        deb: https://dl.google.com/linux/direct/google-chrome-stable_current_amd64.deb
+        state: present
+
+    - name: Check Chrome version
+      command: google-chrome --version
+      register: chrome_version
+      changed_when: false
+
+    - name: Show version
+      debug:
+        msg: "{{ inventory_hostname }} -> {{ chrome_version.stdout }}"

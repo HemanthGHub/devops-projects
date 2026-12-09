@@ -1,0 +1,28 @@
+services:
+  web1:
+    image: nginx
+    container_name: web1
+    ports:
+      - "8080:80"
+    volumes:
+      - ./myapp:/usr/share/nginx/html
+
+  web2:
+    image: nginx
+    container_name: web2
+    ports:
+      - "8081:80"
+    volumes:
+      - ./myapp:/usr/share/nginx/html
+
+  flask:
+    image: python:3.12-slim
+    container_name: flask1
+    working_dir: /app
+    ports:
+      - "5000:5000"
+    environment:
+      FLASK_DEBUG: "1"
+    volumes:
+      - ./flaskapp:/app
+    command: sh -c "pip install flask && flask run --host=0.0.0.0 --reload"
